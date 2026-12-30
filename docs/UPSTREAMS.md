@@ -299,7 +299,7 @@ The machine-readable starting format is `upstream/PROVENANCE_TEMPLATE.yaml`.
 - **Modified locally:** no upstream source modifications.
 - **Required notices / attribution:** installed packages retain their own package/license metadata; no vendored upstream notice bundle is required.
 - **Known compatibility constraints:** Expo SDK 58 stable line; React Native 0.88.1; React 19.3.0; Android 7+; iOS 16.4+; Android compile SDK 37 and target SDK 36.
-- **Security/deployment/resource constraints:** remote Control Plane URLs require TLS; bearer credentials are stored through `expo-secure-store`; `node-forge` is overridden to patched 1.4.3 in the committed lockfile; no server port/database/GPU/paid service is introduced.
+- **Security/deployment/resource constraints:** remote Control Plane URLs require TLS; bearer credentials are stored through `expo-secure-store`; `node-forge` is overridden to patched 1.7.0 in the committed lockfile; no server port/database/GPU/paid service is introduced.
 - **Required for baseline:** no.
 - **Recurring paid service required:** no.
 - **Update/review method:** explicit dependency update PR; review Expo/React Native release/security notes and run mobile typecheck/tests/config plus Android/iOS export smoke.

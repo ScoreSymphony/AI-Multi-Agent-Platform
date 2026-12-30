@@ -23,7 +23,7 @@ security_constraints:
   - "Remote Control Plane URLs require HTTPS"
   - "Bearer credential persisted only through expo-secure-store"
   - "Deep links are allowlisted resource references and never commands"
-  - "Transitive node-forge dependency is constrained to patched 1.4.3 via npm override; security review must verify the resolved lockfile"
+  - "Transitive node-forge dependency is constrained to patched 1.7.0 via npm override; security review must verify the resolved lockfile"
 deployment_constraints:
   - "Optional mobile build only; no server runtime dependency"
 resource_constraints:
