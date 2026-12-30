@@ -41,7 +41,7 @@
       "component": "LiteLLM",
       "source_url": "https://github.com/BerriAI/litellm",
       "revision": "v1.115.1 / e52bd401869cea105660e70d5232ea2a9219e33a",
-      "status": "unknown",
+      "status": "experimental",
       "integration_mode": "optional ModelProvider library or separately deployed proxy",
       "boundary": "Optional ModelProvider adapter/library or OpenAI-compatible proxy",
       "license": "MIT outside litellm/enterprise/; separately licensed directory excluded from integration scope",
@@ -53,7 +53,7 @@
       "notes": [
         "Enterprise-licensed upstream paths are outside the approved integration scope.",
         "Core operation must remain possible without the LiteLLM optional dependency.",
-        "Previous 1.106.2 is the rollback baseline. Candidate 1.115.1 requires exact-head compatibility CI and upstream review before promotion to tested."
+        "Previous 1.106.2 is the rollback baseline. Candidate 1.115.1 passed targeted compatibility CI; complete release validation and outstanding distribution/transitive license review before promotion to tested."
       ]
     }
   ]
