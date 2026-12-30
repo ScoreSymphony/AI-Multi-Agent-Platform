@@ -62,7 +62,7 @@ mcp = [
   "mcp==2.4.1",
 ]
 litellm = [
-  "litellm==1.115.1",
+  "litellm==1.106.2",
 ]
 dev = [
   "build>=1.2,<2",

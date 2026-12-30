@@ -130,9 +130,9 @@ Only the upstream exception class name is retained in adapter diagnostics; raw e
 
 ## Optional dependency and version policy
 
-The library extra is pinned to `litellm==1.115.1` for this compatibility target. Core imports must remain valid without that package installed. The normal `dev` extra intentionally does not depend on LiteLLM.
+The library extra is pinned to `litellm==1.106.2` for this compatibility target. Core imports must remain valid without that package installed. The normal `dev` extra intentionally does not depend on LiteLLM.
 
-The repository records provenance in `upstream/litellm.yaml`. The reviewed upstream `v1.115.1` license states that content outside `litellm/enterprise/` is MIT while `litellm/enterprise/` has separate licensing. This integration neither copies nor depends on Enterprise source. The pinned real-library integration test exercises `acompletion` through LiteLLM's supported `mock_response` path without a paid provider or external credential.
+The repository records provenance in `upstream/litellm.yaml`. The reviewed upstream `v1.106.2` license states that content outside `enterprise/` is MIT while `enterprise/` has separate licensing. This integration neither copies nor depends on Enterprise source. The pinned real-library integration test exercises `acompletion` through LiteLLM's supported `mock_response` path without a paid provider or external credential.
 
 Updates require an explicit version-change review and must rerun:
 
@@ -146,8 +146,3 @@ Updates require an explicit version-change review and must rerun:
 ## Removal / replacement
 
 Removing LiteLLM means deleting the optional dependency, adapter/configuration and any separately deployed proxy. It does not require changes to canonical Task, Agent, ModelConfiguration or ModelRouter contracts. Those resources can be repointed to another `ModelProvider` implementation.
-
-
-### 2026-12-30 candidate review
-
-Target tag `v1.115.1` resolves to `e52bd401869cea105660e70d5232ea2a9219e33a`. The source LICENSE identifies `litellm/enterprise/` as separately licensed, and the target pyproject excludes enterprise files from the standard wheel. The base optional extra remains the normal LiteLLM library, not the enterprise/proxy extra. Provider fixes and optional proxy deployment changes warrant fresh SDK and local-proxy conformance; the sidecar/PgBouncer password requirement applies only when that optional upstream feature is enabled. No change to canonical routing or credentials. The targeted LiteLLM compatibility job passed on the candidate pin (Actions run 52806722629, attempt 3). The candidate remains experimental pending full release validation and resolved dependency/license and upstream review.

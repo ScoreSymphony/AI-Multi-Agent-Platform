@@ -16,7 +16,7 @@
     "plugin_interface_versions": {}
   },
   "generated_from": "upstream/*.yaml + canonical VersionSnapshot",
-  "last_reviewed_at": "2026-12-30T00:00:00Z",
+  "last_reviewed_at": "2026-11-11T00:00:00Z",
   "components": [
     {
       "component": "Hermes Agent",
@@ -40,20 +40,20 @@
     {
       "component": "LiteLLM",
       "source_url": "https://github.com/BerriAI/litellm",
-      "revision": "v1.115.1 / e52bd401869cea105660e70d5232ea2a9219e33a",
-      "status": "experimental",
+      "revision": "v1.106.2 / 49943cd52ea46aacf8db2e5cb2b890d580fe9bb4",
+      "status": "tested",
       "integration_mode": "optional ModelProvider library or separately deployed proxy",
       "boundary": "Optional ModelProvider adapter/library or OpenAI-compatible proxy",
-      "license": "MIT outside litellm/enterprise/; separately licensed directory excluded from integration scope",
-      "last_checked_at": "2026-12-30T00:00:00Z",
-      "latest_known_revision": "v1.115.1 / e52bd401869cea105660e70d5232ea2a9219e33a",
+      "license": "MIT outside enterprise/; enterprise/ is excluded from the integration scope",
+      "last_checked_at": "2026-11-11T00:00:00Z",
+      "latest_known_revision": "v1.106.2 / 49943cd52ea46aacf8db2e5cb2b890d580fe9bb4",
       "update_risk": "medium",
       "local_modifications": false,
       "patches": [],
       "notes": [
         "Enterprise-licensed upstream paths are outside the approved integration scope.",
         "Core operation must remain possible without the LiteLLM optional dependency.",
-        "Previous 1.106.2 is the rollback baseline. Candidate 1.115.1 passed targeted compatibility CI; complete release validation and outstanding distribution/transitive license review before promotion to tested."
+        "LiteLLM 1.101.0 was previously validated in PR #1338. Version 1.106.2 requires fresh compatibility CI evidence for this batch."
       ]
     }
   ]

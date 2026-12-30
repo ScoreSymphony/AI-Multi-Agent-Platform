@@ -158,3 +158,7 @@ The original 2026-09-13 adoption review used Psycopg 3.3.5; that historical base
 ## 2026-12-30 update candidate
 
 Candidate `3.3.11` / `96b0d4b07a059950d5ee211225c8847b3fe62c3a` retains LGPL-3.0-only per target package metadata and LICENSE.txt. Changelog includes fixes to prepared statement handling and composite decoding; retain pure libpq-backed package and canonical Coordinator boundary. Repeat exact-head HA and full CI. Prior 3.3.6 is rollback pin.
+
+### Distribution and material transitive-license review (2026-12-31)
+
+Downloaded pure `psycopg-3.3.11-py3-none-any.whl` SHA-256 `df7bcaeacddfe33dd05bf8d83b1ea575af3a1f79346f6a675f5f78d32eccc94e` matched PyPI and contained LGPL-3.0 LICENSE.txt. No native .so/.dll/.dylib/.pyd files in the wheel; base Requires-Dist is unchanged between 3.3.6 and 3.3.11, with the same LGPL-3.0-only package metadata. Existing external system libpq and notice obligations remain; do not redistribute a bundled binary driver or relicense upstream code. Fresh real PostgreSQL HA and full CI remain required.
