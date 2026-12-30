@@ -12,7 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "ScoreSymphony" }]
 dependencies = [
   "jsonschema==4.26.0",
-  "tzdata==2026.5; platform_system == 'Windows'",
+  "tzdata==2026.6; platform_system == 'Windows'",
 ]
 
 [project.scripts]
@@ -56,10 +56,10 @@ server = [
   "uvicorn>=0.35,<1",
 ]
 ha-postgres = [
-  "psycopg==3.3.6",
+  "psycopg==3.3.11",
 ]
 mcp = [
-  "mcp==2.3.0",
+  "mcp==2.4.1",
 ]
 litellm = [
   "litellm==1.106.2",
@@ -70,7 +70,7 @@ dev = [
   "pytest-asyncio>=0.24,<2",
   "ruff>=0.12,<1",
   "mypy>=1.17,<3",
-  "mcp==2.3.0",
+  "mcp==2.4.1",
 ]
 
 [tool.setuptools.packages.find]

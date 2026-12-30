@@ -68,3 +68,12 @@ No ADR is required because the package supplies data to the existing standard-li
 ## 2026.5 update
 
 The Windows-only dependency is now pinned to `tzdata==2026.5`; tag `2026.5` resolves to commit `9493aaba724e991b239647cb7bfe977d019ce1b9`. Windows timezone and release inventory checks must pass before merge.
+
+
+## 2026-12-30 update candidate
+
+Candidate `2026.6` / `0d4342c29e1f64211181cf8ad2276cfa59c094ce` updates IANA data to 2026f. Source LICENSE remains Apache-2.0. Preserve the Windows-only marker, repeat PyPI provenance/data-license review and Windows regression/inventory CI before merge.
+
+### Distribution and material transitive-license review (2026-12-31)
+
+Downloaded `tzdata-2026.6-py2.py3-none-any.whl` SHA-256 `0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec` matched PyPI and contains Apache-2.0 LICENSE/Apache license text; bundled IANA data retains its upstream public-domain treatment. Base Requires-Dist unchanged (no new transitive dependency); no native libraries in wheel. Windows-only marker unchanged. No source/data vendoring; existing notice obligations preserved. Run release inventory and timezone regression checks on the final head.

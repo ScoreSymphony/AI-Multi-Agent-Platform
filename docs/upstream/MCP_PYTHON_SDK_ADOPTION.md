@@ -110,3 +110,12 @@ No persisted-data migration is required because canonical audit events and capab
 - [ ] Final repository CI is green on the merge-ready PR head.
 
 A future SDK upgrade must be an explicit version change and must repeat license/provenance review plus the real transport integration test. No MCP SDK version is allowed to redefine canonical platform contracts.
+
+
+## 2026-12-30 update candidate
+
+Candidate `v2.4.1` / `8472c8a24364fe3015cae5948de5f58904edd708`, MIT LICENSE. 2.4 drops Python 3.10 (platform baseline >=3.12 unaffected), adds OAuth/extension/Skills functionality; 2.4.1 bounds decoding and log payloads. Do not adopt provisional APIs or change the 2025-11-25 claimed profile. Repeat real stdio/HTTP and official stable conformance, optionality and resolved dependency/license review. Previous 2.3.0 is the rollback pin.
+
+### Distribution and material transitive-license review (2026-12-31)
+
+PyPI wheel `mcp-2.4.1-py3-none-any.whl`, SHA-256 `172d0b4eca9ec477363d66482792d4f94fffed40d63983403bf4ed9d179f0681`, was downloaded, hash verified, LICENSE inspected (MIT). Base `mcp-types` changes 2.3.0 → 2.4.1; both wheel LICENSE files are MIT, target SHA-256 `7de6ba58ee5448a5609e7b78781c84bea90d6dbf624eaee0f62ff1adc8be8f3a`. Separate wheel-only pip dry-run resolutions of mcp 2.3.0 and 2.4.1 on Python 3.12/Linux x86_64 each contain 28 distributions; only mcp and mcp-types differ, with neither package set nor other exact resolved versions/declared license metadata changing. Base requirements preserve Pydantic >=2.12 and Windows pywin32 >=311 for Python <3.15; 3.15-specific constraints increase to Pydantic >=2.14 and pywin32 >=312. No new required optional features or vendored source; preserve downstream notices. This is representative 3.12 resolution evidence, not a universal lockfile or 3.15 runtime certification. Fresh repository CI and existing protocol/optional environment conformance remain required.

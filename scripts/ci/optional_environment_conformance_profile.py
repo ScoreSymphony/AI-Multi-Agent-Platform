@@ -55,7 +55,7 @@ _PROFILES: dict[str, OptionalEnvironmentProfile] = {
         deployment_profile="mcp-2025-11-25-client-streamable-http",
         distribution="mcp",
         component_name="mcp-python-sdk",
-        expected_version="2.3.0",
+        expected_version="2.4.1",
         pytest_node=(
             "tests/integration/mcp/test_sdk_transports.py::"
             "test_official_mcp_sdk_streamable_http_uses_exact_claimed_profile"

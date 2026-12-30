@@ -64,16 +64,16 @@ The machine-readable starting format is `upstream/PROVENANCE_TEMPLATE.yaml`.
 - **Status:** integrated through #1031; provenance and release-policy review completed by #1032.
 - **Integration category/categories:** library dependency.
 - **Canonical upstream repository:** `https://github.com/python/tzdata`.
-- **Pinned version/tag/commit or deployed revision:** `2026.5` / tag `2026.5` / `9493aaba724e991b239647cb7bfe977d019ce1b9`.
+- **Pinned version/tag/commit or deployed revision:** `2026.6` / tag `2026.6` / `0d4342c29e1f64211181cf8ad2276cfa59c094ce`.
 - **Verified license:** Apache-2.0 for the package; bundled IANA time-zone source data identifies itself as public domain.
-- **License verification date:** 2026-09-16.
-- **Last review date:** 2026-09-16.
+- **License verification date:** 2026-12-30.
+- **Last review date:** 2026-12-30.
 - **Platform adapter/boundary:** Python standard-library `zoneinfo` fallback data source; no `tzdata` types appear in canonical platform contracts.
 - **Local source path:** none; normal package dependency only.
 - **Source origin/path:** no upstream package source or data is copied into this repository.
 - **Modified locally:** no.
 - **Required notices / attribution:** the installed package retains its Apache-2.0 license metadata; no package source is vendored or redistributed by this repository. The bundled IANA source data is marked public domain.
-- **Known compatibility constraints:** platform Python >=3.12; pinned `tzdata==2026.5`; declared only for `platform_system == 'Windows'`. `zoneinfo` uses system IANA data when available and falls back to `tzdata`, so the normal non-Windows dependency/install path is unchanged.
+- **Known compatibility constraints:** platform Python >=3.12; pinned `tzdata==2026.6`; declared only for `platform_system == 'Windows'`. `zoneinfo` uses system IANA data when available and falls back to `tzdata`, so the normal non-Windows dependency/install path is unchanged.
 - **Security/deployment/resource constraints:** data-only package; no network access, credentials, subprocess, service, database, GPU or external infrastructure is required.
 - **Required for baseline:** yes on the supported Windows baseline; the environment marker keeps it uninstalled on platforms that use system IANA data.
 - **Recurring paid service required:** no.
@@ -89,16 +89,16 @@ The machine-readable starting format is `upstream/PROVENANCE_TEMPLATE.yaml`.
 - **Status:** integrated through #12.
 - **Integration category/categories:** optional adapter/library dependency.
 - **Canonical upstream repository:** `https://github.com/modelcontextprotocol/python-sdk`.
-- **Pinned version/tag/commit or deployed revision:** `v2.3.0` / `2118f14f8a19bc158d8a1cf90af58d85d187f849`.
+- **Pinned version/tag/commit or deployed revision:** `v2.4.1` / `8472c8a24364fe3015cae5948de5f58904edd708`.
 - **Verified license:** MIT for the SDK; material dependency set reviewed as permissive (MIT/BSD-3-Clause/Apache-2.0/PSF-2.0 families).
-- **License verification date:** 2026-09-14.
-- **Last review date:** 2026-09-14.
+- **License verification date:** 2026-12-30.
+- **Last review date:** 2026-12-30.
 - **Platform adapter/boundary:** `ai_multi_agent_platform.adapters.mcp_sdk`, implementing the platform-owned `MCPClient` protocol from `ai_multi_agent_platform.adapters.mcp`.
 - **Local source path:** none; normal optional package dependency only.
 - **Source origin/path:** no upstream source copied into this repository.
 - **Modified locally:** no.
 - **Required notices / attribution:** installed packages retain their own upstream license metadata; no SDK source/NOTICE material is vendored or redistributed by this repository.
-- **Known compatibility constraints:** platform Python >=3.12; SDK Python >=3.10; SDK v2.3.0 is the explicit compatibility target. Streamable HTTP replaces new SSE usage; stdio requires a runnable local command. SDK 2.3.0 restricts HTTP redirects to the endpoint origin (with same-host HTTP-to-HTTPS upgrade allowed) and tightens OAuth issuer validation; the retained `2025-11-25` client/tool Streamable-HTTP protocol profile remains a required CI acceptance gate for this update.
+- **Known compatibility constraints:** platform Python >=3.12; SDK Python >=3.11; SDK v2.4.1 is the explicit compatibility target. Streamable HTTP replaces new SSE usage; stdio requires a runnable local command. The prior SDK 2.3.0 introduced restrictions on HTTP redirects to the endpoint origin (with same-host HTTP-to-HTTPS upgrade allowed) and tightens OAuth issuer validation; the retained `2025-11-25` client/tool Streamable-HTTP protocol profile remains a required CI acceptance gate for this update.
 - **Security/deployment/resource constraints:** endpoint transport performs configured network access; stdio transport starts a configured process and may receive environment values. Secrets are not copied into canonical adapter metadata or default persistent invocation audit events.
 - **Required for baseline:** no; base/native capability operation and core imports must work without the MCP extra.
 - **Recurring paid service required:** no.
@@ -264,23 +264,23 @@ The machine-readable starting format is `upstream/PROVENANCE_TEMPLATE.yaml`.
 - **Status:** approved for the #566 coordination slice; becomes integrated when the corresponding adapter PR merges.
 - **Integration category/categories:** optional library dependency; adapter integration.
 - **Canonical upstream repository:** `https://github.com/psycopg/psycopg`.
-- **Pinned version/tag/commit or deployed revision:** `3.3.6`.
+- **Pinned version/tag/commit or deployed revision:** `3.3.11`.
 - **Verified license:** LGPL-3.0-only.
-- **License verification date:** 2026-11-12.
-- **Last review date:** 2026-11-12.
+- **License verification date:** 2026-12-30.
+- **Last review date:** 2026-12-30.
 - **Platform adapter/boundary:** private connection transport inside `ai_multi_agent_platform.distributed.postgres_control_plane_coordination.PostgresCoordinationProvider`; no Psycopg types appear in canonical contracts.
 - **Local source path:** none; normal optional package dependency only.
 - **Source origin/path:** no Psycopg source copied or vendored into this repository.
 - **Modified locally:** no.
 - **Required notices / attribution:** the installed dependency retains its upstream package/license metadata; no Psycopg source is redistributed by this repository.
-- **Known compatibility constraints:** platform Python >=3.12; reviewed Psycopg release `3.3.6`; the selected pure `psycopg` package requires an available PostgreSQL client library (`libpq`). The improved interrupted-query termination behavior requires libpq >=17; older client-library versions do not gain that improvement.
+- **Known compatibility constraints:** platform Python >=3.12; reviewed Psycopg release `3.3.11`; the selected pure `psycopg` package requires an available PostgreSQL client library (`libpq`). The improved interrupted-query termination behavior requires libpq >=17; older client-library versions do not gain that improvement.
 - **Security/deployment/resource constraints:** installed only through the optional `ha-postgres` extra. Backend/driver failures are translated at the adapter boundary so raw DSNs/driver exception text do not become canonical coordination errors.
 - **Required for baseline:** no; normal platform imports and #39 single-node operation do not install or eagerly import Psycopg.
 - **Recurring paid service required:** no.
 - **Update/review method:** explicit pinned dependency update; re-review license/security/API changes and run deterministic adapter tests, real PostgreSQL integration and full repository CI.
 - **Exit/replacement strategy:** remove the optional dependency and replace the private connection implementation while preserving the platform-owned coordination contract.
 - **ADR:** none required for the driver choice; PostgreSQL itself remains a replaceable adapter backend.
-- **Provenance:** `upstream/psycopg-ha-coordination.yaml`; tag `3.3.6` resolves to commit `a67654d1e7afbf9b3a619557838f62de1c790e7c`.
+- **Provenance:** `upstream/psycopg-ha-coordination.yaml`; tag `3.3.11` resolves to commit `96b0d4b07a059950d5ee211225c8847b3fe62c3a`.
 - **Adoption review:** `docs/upstream/POSTGRES_HA_COORDINATION_ADOPTION.md`.
 
 ### Expo / React Native mobile client runtime
@@ -318,11 +318,11 @@ These packages are third-party software already declared by `pyproject.toml`. Pa
 | wheel | build requirement | unbounded in build-system manifest | `https://github.com/pypa/wheel` | MIT (2026-09-02) | no |
 | build | development build tool | `>=1.2,<2` | `https://github.com/pypa/build` | MIT (2026-09-02) | no |
 | jsonschema | runtime capability schema validation | `==4.26.0` | `https://github.com/python-jsonschema/jsonschema` | MIT (2026-09-02) | yes; integrated for #12 |
-| tzdata | Windows runtime IANA time-zone data fallback for `zoneinfo` | `==2026.5; platform_system == 'Windows'` | `https://github.com/python/tzdata` | Apache-2.0 (2026-09-16) | yes; required only for supported Windows baseline |
-| mcp | optional MCP transport + CI integration coverage | `==2.3.0` | `https://github.com/modelcontextprotocol/python-sdk` | MIT (2026-09-14) | yes; optional adapter recorded above |
+| tzdata | Windows runtime IANA time-zone data fallback for `zoneinfo` | `==2026.6; platform_system == 'Windows'` | `https://github.com/python/tzdata` | Apache-2.0 (2026-09-16) | yes; required only for supported Windows baseline |
+| mcp | optional MCP transport + CI integration coverage | `==2.4.1` | `https://github.com/modelcontextprotocol/python-sdk` | MIT (2026-09-14) | yes; optional adapter recorded above |
 | litellm | optional model gateway SDK / proxy compatibility target | `==1.106.2` | `https://github.com/BerriAI/litellm` | MIT outside `enterprise/`; `enterprise/` separately licensed (2026-09-21) | yes; optional adapter recorded above |
 | uvicorn | optional ASGI server for HTTP API | `>=0.35,<1` | `https://github.com/encode/uvicorn` | BSD-3-Clause (2026-09-02) | no |
-| psycopg | optional PostgreSQL HA coordination transport | `==3.3.6` | `https://github.com/psycopg/psycopg` | LGPL-3.0-only (2026-09-13) | yes; optional adapter recorded above |
+| psycopg | optional PostgreSQL HA coordination transport | `==3.3.11` | `https://github.com/psycopg/psycopg` | LGPL-3.0-only (2026-09-13) | yes; optional adapter recorded above |
 | pytest | test runner | `>=8.3,<10` | `https://github.com/pytest-dev/pytest` | MIT (2026-09-02) | no |
 | ruff | linting | `>=0.12,<1` | `https://github.com/astral-sh/ruff` | MIT (2026-09-02) | no |
 | mypy | static type checking | `>=1.17,<3` | `https://github.com/python/mypy` | MIT (2026-09-02) | no |
