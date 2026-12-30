@@ -5,10 +5,10 @@ integration_categories:
   - "library dependency"
   - "adapter integration"
 canonical_upstream: "https://github.com/psycopg/psycopg"
-pinned_revision: "3.3.6"
+pinned_revision: "3.3.11"
 verified_license: "LGPL-3.0-only"
-license_verification_date: "2026-11-12"
-last_review_date: "2026-11-12"
+license_verification_date: "2026-12-30"
+last_review_date: "2026-12-30"
 platform_adapter_or_boundary: "ai_multi_agent_platform.distributed.postgres_control_plane_coordination.PostgresCoordinationProvider"
 local_source_path: ""
 source_origin_path: ""
@@ -16,8 +16,8 @@ modified_locally: false
 modification_summary: ""
 required_notices: []
 compatibility_constraints:
-  - "Python >=3.12 platform baseline; reviewed Psycopg release 3.3.6."
-  - "The improved interrupted-query timeout behavior in Psycopg 3.3.6 requires libpq >=17; older libpq versions do not gain this improvement."
+  - "Python >=3.12 platform baseline; reviewed Psycopg release 3.3.11."
+  - "The improved interrupted-query timeout behavior introduced in Psycopg 3.3.6 requires libpq >=17; older libpq versions do not gain this improvement."
   - "The pure psycopg package requires an available PostgreSQL client library (libpq)."
 security_constraints:
   - "Driver/backend exception text is not exposed as canonical coordination errors."
@@ -30,4 +30,4 @@ recurring_paid_service_required: false
 update_review_method: "Explicit pinned dependency update; review license/security/API changes and run deterministic plus real PostgreSQL integration tests and full CI."
 exit_replacement_strategy: "Remove the optional dependency and replace the private connection implementation while preserving CoordinationProvider semantics."
 adr: ""
-notes: "Pure package selected instead of psycopg[binary] to avoid unnecessary bundled native-library redistribution in this slice. Tag 3.3.6 resolves to a67654d1e7afbf9b3a619557838f62de1c790e7c; release fixes cancellation and async wait behavior while preserving the existing optional CoordinationProvider adapter boundary."
+notes: "Pure package selected instead of psycopg[binary]. Candidate tag 3.3.11 resolves to 96b0d4b07a059950d5ee211225c8847b3fe62c3a; target package metadata and LICENSE.txt retain LGPL-3.0-only. Fresh HA/contract tests required; prior 3.3.6 remains rollback pin."

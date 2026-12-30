@@ -68,3 +68,8 @@ No ADR is required because the package supplies data to the existing standard-li
 ## 2026.5 update
 
 The Windows-only dependency is now pinned to `tzdata==2026.5`; tag `2026.5` resolves to commit `9493aaba724e991b239647cb7bfe977d019ce1b9`. Windows timezone and release inventory checks must pass before merge.
+
+
+## 2026-12-30 update candidate
+
+Candidate `2026.6` / `0d4342c29e1f64211181cf8ad2276cfa59c094ce` updates IANA data to 2026f. Source LICENSE remains Apache-2.0. Preserve the Windows-only marker, repeat PyPI provenance/data-license review and Windows regression/inventory CI before merge.

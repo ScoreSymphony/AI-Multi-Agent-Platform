@@ -110,3 +110,8 @@ No persisted-data migration is required because canonical audit events and capab
 - [ ] Final repository CI is green on the merge-ready PR head.
 
 A future SDK upgrade must be an explicit version change and must repeat license/provenance review plus the real transport integration test. No MCP SDK version is allowed to redefine canonical platform contracts.
+
+
+## 2026-12-30 update candidate
+
+Candidate `v2.4.1` / `8472c8a24364fe3015cae5948de5f58904edd708`, MIT LICENSE. 2.4 drops Python 3.10 (platform baseline >=3.12 unaffected), adds OAuth/extension/Skills functionality; 2.4.1 bounds decoding and log payloads. Do not adopt provisional APIs or change the 2025-11-25 claimed profile. Repeat real stdio/HTTP and official stable conformance, optionality and resolved dependency/license review. Previous 2.3.0 is the rollback pin.
