@@ -654,6 +654,11 @@ jobs:
         run: npm test
       - name: Build frontend
         run: npm run build
+      - name: Validate portable mobile lockfile before installation
+        working-directory: mobile
+        run: |
+          node --test scripts/check-lockfile-selftest.mjs
+          node scripts/check-lockfile.mjs
       - name: Install optional mobile client dependencies from committed lockfile
         working-directory: mobile
         run: npm ci --no-audit --no-fund

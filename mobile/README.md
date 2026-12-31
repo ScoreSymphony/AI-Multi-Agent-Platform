@@ -170,7 +170,9 @@ canonical input provenance and performs the lifecycle transition through the ker
 
 ```bash
 cd mobile
-npm install
+# Use the supported Node and pinned npm versions from package.json.
+node scripts/check-lockfile.mjs
+npm ci --no-audit --no-fund
 npm run typecheck
 npm test
 npm run check:expo
@@ -178,6 +180,49 @@ npm run validate:release
 npm run smoke:android
 npm run smoke:ios
 ```
+
+### Portable dependency lockfile maintenance
+
+Use a fresh checkout/worktree of the candidate branch, without pre-existing
+`mobile/node_modules`, with the pinned npm version (11.6.0). Retain the committed
+`package-lock.json` as the starting point. For an intentional dependency change:
+
+```bash
+cd mobile
+npm --version
+npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+node --test scripts/check-lockfile-selftest.mjs
+node scripts/check-lockfile.mjs
+git diff -- package.json package-lock.json
+npm ci --no-audit --no-fund
+npm run typecheck
+npm test
+npm run check:expo
+npm run smoke:android
+npm run smoke:ios
+```
+
+A successful npm command alone is not proof of portability. Keep every Rolldown
+optional binding declared by the resolved Rolldown release, including off-host
+platforms and the WASM fallback, and the Vite YAML peer. The read-only check
+runs before dependency installation in both normal CI and mobile Android CI;
+the existing Python release contract remains in place.
+
+If Dependabot removes these entries during an unrelated version update, reject
+the candidate. For an unchanged Rolldown/Vite version, restore only verified
+unchanged entries from the trusted base lock and retain the intended version
+changes; compare the entire lock graph. If the binding version itself changes,
+obtain the matching published metadata via a clean regeneration rather than
+copying stale entries. Do not remove the lockfile or perform a broad graph
+refresh casually. Review tarball integrity and dependency/licensing changes,
+then run the checks above. No automatic PR writes or permission elevation are
+needed; security updates and dependency review stay enabled.
+
+Issue #1536 tracks the provider-specific loss: a public-only isolated test on
+npm 11.6.0 reproduced neither the loss with an existing node_modules directory
+nor in a clean regeneration (16/16 Rolldown bindings both times). The guard
+detects the observed defective Dependabot graph but does not establish its
+internal resolver cause.
 
 To reproduce the native Android release assembly locally, install the Android SDK/JDK 17 and run:
 
