@@ -50,7 +50,7 @@ cache.
 - Run typecheck, unit tests, Expo config validation and Android/iOS export smoke checks.
 - Expo SDK 58 uses Android 7+ and iOS 16.4+ as the minimum runtime OS versions; Android compile SDK 37, target SDK 36, and iOS build toolchain Xcode 26.4+.
 - The React Native 0.88 strict TypeScript API is the default. The mobile deep-link callback signature was adapted in PR #1514.
-- Keep the transitive `node-forge` resolved at patched `1.4.3` through the npm override; do not relax dependency-review checks.
+- Keep the transitive `node-forge` resolved at patched `1.7.0` through the npm override; do not relax dependency-review checks.
 - Remote Control Plane endpoints require TLS.
 - Bearer credentials live only behind the `SecretStorage` boundary backed by
   `expo-secure-store`.
@@ -74,3 +74,10 @@ remaining fully behind the canonical Control Plane boundary.
 ## Maintained SDK 58 update (PR #1514)
 
 The initial #1240 review approved SDK 57. This maintenance review changes the pinned runtime to Expo SDK 58, React Native 0.88.1, React 19.3.0, Secure Store 58.0.3, and Camera 58.0.14. It preserves the canonical Control Plane boundary, secure-storage requirements, Android 7+/iOS 16.4+ minimums and replaceability decision. The package-lock.json was regenerated with npm, and the merged integration validation must include mobile typecheck, tests, configuration, Android/iOS export, release workflow, dependency review and overall CI. No physical-device validation or signed APK release is inferred from these checks.
+
+## node-forge security maintenance (2026-12-31)
+
+- Candidate: `node-forge@1.7.0`, upstream [v1.7.0 changelog](https://github.com/digitalbazaar/forge/blob/v1.7.0/CHANGELOG.md). Both locked parents (`@expo/code-signing-certificates@0.0.7` and `@expo/cli@58.1.18`) require `^1.4.0`, so the new pin is within both declared ranges.
+- Security: the candidate includes earlier certificate verification fixes ([GHSA-9qhm-wq3j-j774](https://github.com/advisories/GHSA-9qhm-wq3j-j774), [GHSA-6jp5-wpxx-g65c](https://github.com/advisories/GHSA-6jp5-wpxx-g65c)) and additional upstream 1.7.0 TLS, RC2, PKCS#7 and certificate request parsing fixes. This does not claim that every vulnerable API is reachable from the mobile client.
+- Distribution and license: fetched both public npm tarballs and independently verified SHA-512 against registry integrity. Their LICENSE files are byte-identical; dual license remains BSD-3-Clause OR GPL-2.0, with the BSD-3-Clause option relied on. Registry dependency metadata declares no runtime dependencies; the sole lock entry changes version, URL and integrity. Existing notices and all other lock entries are retained.
+- Upstream 1.7.0 tightens malformed certificate/PEM/ASN.1 parsing and changes some failure behavior. A standalone SHA-256 smoke test passed on the actual candidate tarball. Full mobile checks (npm ci, dependency review, typecheck, unit tests, config and export smoke) and applicable CI must pass before merge; standalone smoke does not establish Expo integration compatibility.
